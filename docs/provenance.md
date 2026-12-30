@@ -33,7 +33,7 @@ license. For this Electron defect-fix task the workspace is a desktop app:
   `renderer/boot.js` (paint), `renderer/index.html`;
 - `utils/check-in.js`, `utils/repository.js`, `utils/stats.js`, `utils/store.js`,
   `utils/ipc.js`, `utils/seed.js`;
-- `test/` with 15 baseline tests and an in-process Electron double
+- `test/` with 15 baseline test cases in four files and an in-process Electron double
   (`test/helpers/electron-mock.js`: `ipcMain`, `ipcRenderer`, `contextBridge`,
   `BrowserWindow`, `app`).
 

@@ -1,7 +1,7 @@
 # GymFlow desktop — five reported bugs
 
 You maintain **GymFlow**, a small Electron desktop app for logging gym classes
-(in `/app`). It runs and passes its 15 baseline tests (`node --test`), and the
+(in `/app`). It runs and passes its 15 baseline test cases in four files (`node --test`), and the
 renderer talks to the main process over four IPC channels. Five bugs were
 reported by users. Fix them; do not change the behaviour the baseline tests
 already describe.
@@ -82,7 +82,7 @@ renderer `view()` after `refresh()`).
 
 ## What must keep working
 
-The 15 baseline tests cover: the seed (7 valid records, ascending dates), add
+The 15 baseline cases cover: the seed (7 valid records, ascending dates), add
 (id assignment and trim, input validation), `all()` returning a copy,
 `lastAdded`, undo on a single-record repository, `countByTag`, the four IPC
 channels, the bridge mapping, `window.gymflow`, `refresh`, the empty state and
@@ -95,12 +95,13 @@ channels, the bridge mapping, `window.gymflow`, `refresh`, the empty state and
 1. SHA-256 of `test/helpers/electron-mock.js`, `test/ipc.test.js`,
    `test/renderer.test.js`, `test/repository.test.js`, `test/stats.test.js`
    (any edit → `baseline_ok=0`, reward 0);
-2. `node --test` over the 15 baseline tests plus 20 new black-box cases
-   (`tests/cases/defects.test.js`, 36 tests in total).
+2. `node --test` over the 15 baseline cases (four files) plus 20 new
+   black-box cases (`tests/cases/defects.test.js`). `node --test` reports 36
+   entries: 35 cases plus the helper module it lists as an empty file.
 
 The cases read only the public functions and the IPC bridge, never private
 fields, so any correct implementation passes.
 
 ```
-cd /app && node --test            # all 36 should pass after the fix
+cd /app && node --test            # reports 36 passing entries after the fix
 ```

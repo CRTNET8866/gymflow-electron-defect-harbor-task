@@ -4,7 +4,7 @@
 
 - Task package for ClawHunt problem 18787 (B5 缺陷修复·Electron 桌面端·专家).
 - Starting workspace: a working GymFlow Electron desktop app (main, preload,
-  renderer, utils, seven-record seed) with 15 passing baseline tests under
+  renderer, utils, seven-record seed) with 15 passing baseline test cases under
   `node --test` and an in-process Electron double (`test/helpers/electron-mock.js`).
 - Five seeded defects, described in `instruction.md` as user reports:
   1. `CheckInRepository.undo()` removes the latest-dated record instead of the
@@ -19,8 +19,9 @@
 - Reference: `solution/reference.patch` (3178 B, 3 files: `utils/repository.js`,
   `utils/stats.js`, `utils/ipc.js`), `solution/solve.sh`.
 - Verifier: SHA-256 guard over the four baseline test files and the Electron
-  double, then `node --test` over the 15 baseline tests plus the 20 new cases
-  (36 total), one reward write.
+  double, then `node --test` over the 15 baseline cases in four files plus the 20 new
+  cases (35 cases; `node --test` reports 36 entries including the helper
+  module), one reward write.
 - Mutation matrix: 10 mutants plus the untouched baseline, all as expected —
   the guard catches a deleted baseline test, and partial fixes fail with 1–7
   failing cases.

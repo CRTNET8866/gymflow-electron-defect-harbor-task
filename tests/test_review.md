@@ -6,9 +6,9 @@ acceptance criteria. Date: 2026-12-30.
 | # | Question | Verdict | Evidence / fix |
 | --- | --- | --- | --- |
 | 1 | Do the five user reports each point at exactly one seeded defect? | PASS | instruction.md describes undo, tag filter, Sunday/Monday week, stale IPC list and the date range; each maps to one expression in `utils/repository.js`, `utils/stats.js` or `utils/ipc.js`. |
-| 2 | Does the baseline pass 15 tests before any fix? | PASS | `node --test` on the untouched tree: 15/15 (`# pass 15`, `# fail 0`). |
+| 2 | Does the baseline pass before any fix? | PASS | `node --test` on the untouched tree: 15 cases in four files + the helper module listed as an empty file = 16 entries, all passing (`# pass 16`, `# fail 0`). |
 | 3 | Does the untouched tree fail the verifier? | PASS | reward 0.0, 12 failing cases, `baseline_ok=1`. |
-| 4 | Does the reference pass everything? | PASS | reward 1.0, 36/36 tests, `failing_tests=0`. |
+| 4 | Does the reference pass everything? | PASS | reward 1.0, 36/36 entries, `failing_tests=0`. |
 | 5 | Do partial fixes fail? | PASS | 10 mutants, all as expected: IPC-only 4 fails, startsWith 2, Sunday week 2, exclusive range 2, shortcut undo 1, empty-filter 7, stats-only 6, constant filter 6. |
 | 6 | Does the guard catch a deleted baseline test? | PASS | Removing `test/stats.test.js` leaves `node --test` green but `tests/test.sh` reports `baseline_ok=0`, reward 0.0 (mutation matrix). |
 | 7 | Are the assertions black-box? | PASS | The cases call `CheckInRepository`, `AppStore`, `createApp`, `filterByTag`, `weekStart`, `weeklyStreak`, `filterByDateRange`, `createBridge`, `createAppModel` and read returned values or `view()` only; no private field is touched. |

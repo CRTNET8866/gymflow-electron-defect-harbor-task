@@ -10,7 +10,7 @@ ClawHunt brief **"B5 缺陷修复·Electron 桌面端·专家·#09774"** (proble
 | 一道完整的题 | `instruction.md`, `task.toml` |
 | 初始 workspace | `environment/app/` — working Electron app, 15 passing tests, 5 seeded defects |
 | 参考解 | `solution/reference.patch` + `solution/solve.sh` |
-| verifier | `tests/test.sh` + `tests/cases/defects.test.js` (20 new cases; 36 with the 15 baseline) |
+| verifier | `tests/test.sh` + `tests/cases/defects.test.js` (20 new cases; 35 cases in total, `node --test` reports 36 with the helper module) |
 | 独立复核 | `tests/test_review.md` |
 | 来源与授权 | `docs/provenance.md`, `docs/licenses.md` |
 | 实跑日志 / 变异 / 截图 | `docs/run_logs/`, `tests/run_mutations.py`, `docs/screenshots/` |
@@ -33,7 +33,7 @@ binary, no npm install).
 ## Verified locally (Windows, Node.js 22.18.0)
 
 - Baseline: reward 0.0, 12 failing cases, `baseline_ok=1`.
-- Reference: reward 1.0, `# tests 36 / # pass 36 / # fail 0`.
+- Reference: reward 1.0, `# tests 36 / # pass 36 / # fail 0` (15 baseline cases + 20 new cases + the helper module `node --test` lists as an empty file).
 - Mutation matrix (`docs/run_logs/mutation_results.json`): 10 mutants plus the
   untouched baseline — all as expected; the SHA-256 guard catches a deleted
   baseline test even though `node --test` stays green.
@@ -46,7 +46,8 @@ bash tests/test.sh   # GYMFLOW_ROOT=/app GYMFLOW_CASES_DIR=/tests/cases GYMFLOW_
 
 1. SHA-256 of `test/helpers/electron-mock.js`, `test/ipc.test.js`,
    `test/renderer.test.js`, `test/repository.test.js`, `test/stats.test.js`.
-2. `node --test` over the 15 baseline tests + 20 new cases (36 total).
+2. `node --test` over the 15 baseline cases + 20 new cases (35 cases; `node --test`
+   reports 36 entries including the helper module).
 3. One `reward.txt` / `reward.json` write; `ENV_ERROR` and no score if the
    workspace is missing.
 
