@@ -1,0 +1,96 @@
+diff --git a/utils/ipc.js b/utils/ipc.js
+index 2988fd6..1c92813 100644
+--- a/utils/ipc.js
++++ b/utils/ipc.js
+@@ -12,16 +12,12 @@ const { AppStore } = require('./store.js');
+  *   gymflow:filter  -> { records, filterTag }
+  *
+  * The handlers only ever return plain JSON objects so they cross the bridge
+- * unchanged.
++ * unchanged, and gymflow:list always reads the store so a write is visible to
++ * the next call.
+  */
+ function createApp({ ipcMain, store = new AppStore() }) {
+-  let cachedList = null;
+-
+   ipcMain.handle('gymflow:list', () => {
+-    if (cachedList === null) {
+-      cachedList = store.list();
+-    }
+-    return { records: cachedList, filterTag: store.filterTag };
++    return { records: store.list(), filterTag: store.filterTag };
+   });
+ 
+   ipcMain.handle('gymflow:add', (_event, record) => {
+diff --git a/utils/repository.js b/utils/repository.js
+index 8174eeb..a0192b6 100644
+--- a/utils/repository.js
++++ b/utils/repository.js
+@@ -60,18 +60,14 @@ class CheckInRepository {
+   }
+ 
+   /**
+-   * Undoes the most recent add and returns the removed record, or null when
+-   * there is nothing to undo.
++   * Undoes the most recent add (the record at the end of the insertion order)
++   * and returns it, or null when there is nothing to undo.
+    */
+   undo() {
+-    const latest = this._records
+-      .slice()
+-      .sort((left, right) => (left.date < right.date ? 1 : left.date > right.date ? -1 : 0))[0];
+-    if (!latest) {
++    if (this._records.length === 0) {
+       return null;
+     }
+-    this.removeById(latest.id);
+-    return latest;
++    return this._records.pop();
+   }
+ 
+   _nextNumber() {
+diff --git a/utils/stats.js b/utils/stats.js
+index fdb9cb2..cbae6ad 100644
+--- a/utils/stats.js
++++ b/utils/stats.js
+@@ -4,12 +4,14 @@ const { parseIsoDate, formatIsoDate } = require('./check-in.js');
+ 
+ /**
+  * The Monday of the week that contains [iso], as 'yyyy-MM-dd'.
+- * Weeks run Monday to Sunday.
++ * Weeks run Monday to Sunday, so a Sunday belongs to the week that began on
++ * the Monday six days earlier.
+  */
+ function weekStart(iso) {
+   const date = parseIsoDate(iso);
+-  const offset = date.getUTCDay();
+-  date.setUTCDate(date.getUTCDate() - offset);
++  const weekday = date.getUTCDay(); // 0 = Sunday
++  const daysSinceMonday = (weekday + 6) % 7;
++  date.setUTCDate(date.getUTCDate() - daysSinceMonday);
+   return formatIsoDate(date);
+ }
+ 
+@@ -33,18 +35,18 @@ function weeklyStreak(records, referenceIso) {
+   return streak;
+ }
+ 
+-/** Records whose tag matches [tag]. */
++/** Records whose tag is exactly [tag]. An empty tag keeps every record. */
+ function filterByTag(records, tag) {
+   if (!tag) {
+     return records.slice();
+   }
+-  return records.filter((record) => record.tag.includes(tag));
++  return records.filter((record) => record.tag === tag);
+ }
+ 
+-/** Records whose date lies between [fromIso] and [toIso]. */
++/** Records whose date lies between [fromIso] and [toIso], both ends included. */
+ function filterByDateRange(records, fromIso, toIso) {
+   return records.filter(
+-    (record) => record.date > fromIso && record.date < toIso,
++    (record) => record.date >= fromIso && record.date <= toIso,
+   );
+ }
+ 

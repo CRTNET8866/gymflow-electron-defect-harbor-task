@@ -1,0 +1,79 @@
+[
+ {
+  "name": "reference fix",
+  "expect": "pass",
+  "as_expected": true,
+  "rc": 0,
+  "fails": 0
+ },
+ {
+  "name": "initial workspace, still broken",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 12
+ },
+ {
+  "name": "baseline test deleted (SHA guard)",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 0,
+  "fails": 0
+ },
+ {
+  "name": "undo fixed to pop the last added, but the IPC list still caches",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 4
+ },
+ {
+  "name": "tag filter compares with startsWith instead of exact",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "weekStart keeps Sunday as the week start",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "date range excludes the upper bound again",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "undo fixed but only for records newer than the seed (guard shortcut)",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 1
+ },
+ {
+  "name": "empty tag filter returns nothing instead of everything",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 7
+ },
+ {
+  "name": "only the stats file is fixed; repository and ipc stay broken",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 6
+ },
+ {
+  "name": "filterByTag returns the same list for every tag",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 6
+ }
+]

@@ -1,0 +1,228 @@
+== node --test ==
+TAP version 13
+# Subtest: test\\helpers\\electron-mock.js
+ok 1 - test\\helpers\\electron-mock.js
+  ---
+  duration_ms: 137.0441
+  type: 'test'
+  ...
+# Subtest: the app registers the four IPC channels the renderer uses
+ok 2 - the app registers the four IPC channels the renderer uses
+  ---
+  duration_ms: 5.2282
+  type: 'test'
+  ...
+# Subtest: gymflow:list returns the seven seeded records and the empty filter
+ok 3 - gymflow:list returns the seven seeded records and the empty filter
+  ---
+  duration_ms: 0.684
+  type: 'test'
+  ...
+# Subtest: gymflow:add returns the new record with the next id
+ok 4 - gymflow:add returns the new record with the next id
+  ---
+  duration_ms: 1.0471
+  type: 'test'
+  ...
+# Subtest: gymflow:filter stores the tag and returns the filter
+ok 5 - gymflow:filter stores the tag and returns the filter
+  ---
+  duration_ms: 0.4737
+  type: 'test'
+  ...
+# Subtest: gymflow:undo returns the removed record
+ok 6 - gymflow:undo returns the removed record
+  ---
+  duration_ms: 0.7976
+  type: 'test'
+  ...
+# Subtest: the bridge maps every method to its IPC channel
+ok 7 - the bridge maps every method to its IPC channel
+  ---
+  duration_ms: 4.5266
+  type: 'test'
+  ...
+# Subtest: the preload exposes one window.gymflow object with four methods
+ok 8 - the preload exposes one window.gymflow object with four methods
+  ---
+  duration_ms: 0.6076
+  type: 'test'
+  ...
+# Subtest: refresh paints one row per seeded record
+ok 9 - refresh paints one row per seeded record
+  ---
+  duration_ms: 1.3139
+  type: 'test'
+  ...
+# Subtest: an empty repository paints the empty state
+ok 10 - an empty repository paints the empty state
+  ---
+  duration_ms: 0.4225
+  type: 'test'
+  ...
+# Subtest: setFilter reports the tag the main process stored
+ok 11 - setFilter reports the tag the main process stored
+  ---
+  duration_ms: 0.5943
+  type: 'test'
+  ...
+# Subtest: the seed holds seven valid dated records in ascending order
+ok 12 - the seed holds seven valid dated records in ascending order
+  ---
+  duration_ms: 4.0022
+  type: 'test'
+  ...
+# Subtest: add assigns the next free id and trims its text fields
+ok 13 - add assigns the next free id and trims its text fields
+  ---
+  duration_ms: 0.7343
+  type: 'test'
+  ...
+# Subtest: add refuses a missing class name, an invalid date and a missing tag
+ok 14 - add refuses a missing class name, an invalid date and a missing tag
+  ---
+  duration_ms: 0.7173
+  type: 'test'
+  ...
+# Subtest: all returns a copy and lastAdded is the record added most recently
+ok 15 - all returns a copy and lastAdded is the record added most recently
+  ---
+  duration_ms: 0.363
+  type: 'test'
+  ...
+# Subtest: countByTag counts the seed per tag and is empty for no records
+ok 16 - countByTag counts the seed per tag and is empty for no records
+  ---
+  duration_ms: 2.9804
+  type: 'test'
+  ...
+# Subtest: undo after an out-of-order add removes the record just added
+ok 17 - undo after an out-of-order add removes the record just added
+  ---
+  duration_ms: 2.7826
+  type: 'test'
+  ...
+# Subtest: undo twice removes the two most recently added records
+ok 18 - undo twice removes the two most recently added records
+  ---
+  duration_ms: 0.6536
+  type: 'test'
+  ...
+# Subtest: undo on seeded data removes c07 (the last seeded record) and keeps c06
+ok 19 - undo on seeded data removes c07 (the last seeded record) and keeps c06
+  ---
+  duration_ms: 0.4315
+  type: 'test'
+  ...
+# Subtest: undo on an empty repository returns null
+ok 20 - undo on an empty repository returns null
+  ---
+  duration_ms: 0.2554
+  type: 'test'
+  ...
+# Subtest: filterByTag keeps only exact tag matches
+ok 21 - filterByTag keeps only exact tag matches
+  ---
+  duration_ms: 1.3789
+  type: 'test'
+  ...
+# Subtest: filterByTag on the seed separates cardio, strength and mobility
+ok 22 - filterByTag on the seed separates cardio, strength and mobility
+  ---
+  duration_ms: 0.261
+  type: 'test'
+  ...
+# Subtest: an empty tag filter returns every record, and the input is not changed
+ok 23 - an empty tag filter returns every record, and the input is not changed
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: AppStore.list applies the stored tag filter
+ok 24 - AppStore.list applies the stored tag filter
+  ---
+  duration_ms: 0.3947
+  type: 'test'
+  ...
+# Subtest: weekStart maps Sunday to the Monday six days earlier
+ok 25 - weekStart maps Sunday to the Monday six days earlier
+  ---
+  duration_ms: 0.7057
+  type: 'test'
+  ...
+# Subtest: weeklyStreak counts a Sunday and the Monday after it as two separate weeks
+ok 26 - weeklyStreak counts a Sunday and the Monday after it as two separate weeks
+  ---
+  duration_ms: 1.2441
+  type: 'test'
+  ...
+# Subtest: weeklyStreak counts consecutive weeks back from the reference week
+ok 27 - weeklyStreak counts consecutive weeks back from the reference week
+  ---
+  duration_ms: 0.4336
+  type: 'test'
+  ...
+# Subtest: weeklyStreak stops at a week with no check-in and ignores weeks after the reference
+ok 28 - weeklyStreak stops at a week with no check-in and ignores weeks after the reference
+  ---
+  duration_ms: 0.2274
+  type: 'test'
+  ...
+# Subtest: weeklyStreak is zero when the reference week has no check-in, and on no records
+ok 29 - weeklyStreak is zero when the reference week has no check-in, and on no records
+  ---
+  duration_ms: 0.2102
+  type: 'test'
+  ...
+# Subtest: gymflow:list reflects a record added through gymflow:add
+ok 30 - gymflow:list reflects a record added through gymflow:add
+  ---
+  duration_ms: 0.6275
+  type: 'test'
+  ...
+# Subtest: gymflow:list reflects an undo
+ok 31 - gymflow:list reflects an undo
+  ---
+  duration_ms: 1.5341
+  type: 'test'
+  ...
+# Subtest: gymflow:filter narrows the list the next call returns
+ok 32 - gymflow:filter narrows the list the next call returns
+  ---
+  duration_ms: 0.311
+  type: 'test'
+  ...
+# Subtest: filterByDateRange includes the boundary days
+ok 33 - filterByDateRange includes the boundary days
+  ---
+  duration_ms: 0.2562
+  type: 'test'
+  ...
+# Subtest: filterByDateRange on a single day returns that day
+ok 34 - filterByDateRange on a single day returns that day
+  ---
+  duration_ms: 0.1536
+  type: 'test'
+  ...
+# Subtest: filterByDateRange returns nothing when the range lies outside the data
+ok 35 - filterByDateRange returns nothing when the range lies outside the data
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: the renderer rows follow the IPC list after add and filter
+ok 36 - the renderer rows follow the IPC list after add and filter
+  ---
+  duration_ms: 1.0035
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.494
+test_rc=0 fails=0 baseline_ok=1

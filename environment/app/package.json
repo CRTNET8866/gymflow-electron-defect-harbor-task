@@ -1,0 +1,12 @@
+{
+  "name": "gymflow-desktop",
+  "version": "1.4.0",
+  "private": true,
+  "description": "GymFlow attendance desktop app (Electron main, preload and renderer modules).",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "electron ."
+  },
+  "license": "MIT"
+}
